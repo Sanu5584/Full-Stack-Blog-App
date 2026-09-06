@@ -21,6 +21,7 @@ export class AuthService {
                 password: password,
                 name: name
             })
+            console.log("User Account details :---- ", userAccount);
 
             if (userAccount) {
                 // call login for better ux
@@ -50,7 +51,6 @@ export class AuthService {
         } catch (error) {
             console.log("Appwrite service :: getCurrentUser :: error", error)
         }
-
         return null
     }
 

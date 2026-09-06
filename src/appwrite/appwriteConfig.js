@@ -8,8 +8,8 @@ export class Service {
 
     constructor() {
         this.client
-            .setProject(config.appwriteProjectId)
             .setEndpoint(config.appwriteUrl)
+            .setProject(config.appwriteProjectId)
 
         this.tablesDB = new TablesDB(this.client)
         this.bucket = new Storage(this.client)
@@ -35,7 +35,7 @@ export class Service {
         }
     }
 
-    async updatePost({ title, slug, content, status, featuredImage }) {
+    async updatePost(slug, { title, content, status, featuredImage }) {
         try {
             return await this.tablesDB.updateRow({
                 databaseId: config.appwriteDatabaseId,
