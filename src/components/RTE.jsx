@@ -1,6 +1,7 @@
 import React from 'react'
 import { Editor } from '@tinymce/tinymce-react'
 import { Controller } from "react-hook-form"
+import config from '../config/config'
 
 function RTE({ name, control, label, defaultValue = "", ...props }) {
 
@@ -15,6 +16,7 @@ function RTE({ name, control, label, defaultValue = "", ...props }) {
                 control={control}
                 render={({ field: { onChange } }) => (
                     <Editor
+                        apiKey={config.tinymceApiKey}
                         initialValue={defaultValue}
                         init={
                             {
@@ -27,7 +29,6 @@ function RTE({ name, control, label, defaultValue = "", ...props }) {
                                     "lists",
                                     "link",
                                     "charmap",
-                                    "print",
                                     "preview",
                                     "anchor",
                                     "autoresize",
@@ -40,16 +41,11 @@ function RTE({ name, control, label, defaultValue = "", ...props }) {
                                     "insertdatetime",
                                     "media",
                                     "table",
-                                    "paste",
                                     "code",
                                     "help",
                                     "wordcount",
-                                    "hr",
                                     "image",
-                                    "imagetools",
-                                    "spellchecker",
                                     "quickbars",
-                                    "toc",
                                     "visualchars"
                                 ],
                                 imagetools_toolbar: "rotateleft rotateright | flipv fliph | editimage imageoptions",

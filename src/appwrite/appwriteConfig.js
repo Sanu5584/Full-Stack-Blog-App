@@ -1,5 +1,5 @@
 import config from "../config/config"
-import { Client, Account, ID, TablesDB, Storage, Query } from "appwrite";
+import { Client, TablesDB, Storage, Query } from "appwrite";
 
 export class Service {
     client = new Client()
@@ -68,7 +68,7 @@ export class Service {
 
     async getPost(slug) {
         try {
-            await this.tablesDB.getRow({
+            return await this.tablesDB.getRow({
                 databaseId: config.appwriteDatabaseId,
                 tableId: config.appwriteTableId,
                 rowId: slug,
@@ -81,7 +81,7 @@ export class Service {
 
     async getPosts(queries = [Query.equal("status", "active")]) {
         try {
-            await this.tablesDB.listRows({
+            return await this.tablesDB.listRows({
                 databaseId: config.appwriteDatabaseId,
                 tableId: config.appwriteTableId,
                 queries: queries
@@ -92,11 +92,11 @@ export class Service {
         }
     }
 
-    async uploadFile(file) {
+    async uploadFile(file, slug) {
         try {
             return await this.bucket.createFile({
                 bucketId: config.appwriteBucketId,
-                fileId: ID.unique,
+                fileId: slug,
                 file: file
             })
         } catch (error) {
@@ -118,12 +118,14 @@ export class Service {
         }
     }
 
-    async getFilePreview(fileId) {
+    getFilePreview(fileId) {
         try {
-            return this.bucket.getFilePreview({
-                bucketId: config.appwriteBucketId,
+            const filepreview = this.bucket.getFileView({
                 fileId: fileId,
+                bucketId: config.appwriteBucketId,
             })
+            return filepreview
+
         } catch (error) {
             console.log("Appwrite serive :: getFilePreview :: error", error);
             return false

@@ -21,16 +21,16 @@ export class AuthService {
                 password: password,
                 name: name
             })
-            console.log("User Account details :---- ", userAccount);
-
+            
             if (userAccount) {
                 // call login for better ux
-                this.login({ email, password })
+                return this.login({ email, password })
             } else {
                 return userAccount
             }
         } catch (error) {
             console.log("Appwrite service :: createAccount :: error", error)
+            throw error
         }
     }
 
@@ -42,6 +42,7 @@ export class AuthService {
             })
         } catch (error) {
             console.log("Appwrite service :: login :: error", error)
+            throw error
         }
     }
 
@@ -50,6 +51,7 @@ export class AuthService {
             return await this.account.get()
         } catch (error) {
             console.log("Appwrite service :: getCurrentUser :: error", error)
+            throw error
         }
         return null
     }
@@ -59,6 +61,7 @@ export class AuthService {
             return await this.account.deleteSessions()
         } catch (error) {
             console.log("Appwrite service :: logout :: error", error)
+            throw error
         }
     }
 

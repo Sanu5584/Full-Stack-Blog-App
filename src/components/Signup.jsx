@@ -16,9 +16,12 @@ function Signup() {
         setError("")
         try {
             const userData = await authService.createAccount(data)
+
             if (userData) {
-                const userData = await authService.getCurrentUser()
-                if (userData) dispatch(storeLogin(userData))
+                const incomingUserData = await authService.getCurrentUser()
+                console.log("attempt 222222222222222    ", incomingUserData);
+
+                if (incomingUserData) dispatch(storeLogin(incomingUserData))
                 navigate("/")
             }
         } catch (error) {

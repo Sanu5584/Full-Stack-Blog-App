@@ -1,22 +1,22 @@
-import React, { useCallback, useEffect } from 'react'
+import { useCallback, useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { Button, InputBox, Select, RTE } from "../index"
 import appwriteService from "../../appwrite/appwriteConfig"
 import { useNavigate } from 'react-router'
 import { useSelector } from 'react-redux'
 
-function PostForm({ post }) {
+function  PostForm({ post }) {
     const { register, handleSubmit, watch, setValue, control, getValues } = useForm({
         defaultValues: {
             title: post?.title || "",
             slug: post?.slug || "",
             content: post?.content || "",
-            status: post?.status | "active"
+            status: post?.status || "active"
         }
     })
 
     const navigate = useNavigate()
-    const userData = useSelector(state => state.user.userData)
+    const userData = useSelector((state) => state.auth.userData)
 
     const submit = async (data) => {
         if (post) {
@@ -34,7 +34,7 @@ function PostForm({ post }) {
             if (dbPost) navigate(`/post/${dbPost.$id}`)
 
         } else {
-            const file = data.image[0] ? await appwriteService.uploadFile(data.image[0]) : null
+            const file = data.image[0] ? await appwriteService.uploadFile(data.image[0], data.slug) : null
 
             if (file) {
                 const fileId = file.$id
@@ -55,7 +55,7 @@ function PostForm({ post }) {
             return value
                 .trim()
                 .toLowerCase()
-                .replace(/^[a-zA-Z\d]+/g, "-")
+                .replace(/[^a-zA-Z\d]+/g, "-")
 
         return ""
     }, [])

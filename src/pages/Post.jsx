@@ -18,7 +18,10 @@ function Post() {
   useEffect(() => {
     if (slug) {
       appwriteService.getPost(slug).then((post) => {
-        if (post) setPost(post)
+        if (post) {
+          console.log("Post page --- ",);
+          return setPost(post)  
+        }
         else navigate("/")
       })
     } else {
